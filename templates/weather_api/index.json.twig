@@ -1,0 +1,13 @@
+{
+    "city": "{{ city|raw }}",
+    "country": "{{ country|raw }}",
+    "measurments": [
+        {% for m in measurements %}
+        {
+            "date": "{{ m.date|date('Y-m-d')|raw }}",
+            "celsius": "{{ m.celsius|raw }}",
+            "fahrenheit": "{{ m.fahrenheit|raw }}"
+        }{{ not loop.last ? ',' : '' }}
+        {% endfor %}
+    ]
+}
