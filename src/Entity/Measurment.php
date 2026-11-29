@@ -59,6 +59,11 @@ class Measurment
         return $this->celsius;
     }
 
+    public function getFahrenheit(): ?string
+    {
+        return (float) $this->celsius * 1.8 + 32;
+    }
+
     public function setCelsius(string $celsius): static
     {
         $this->celsius = $celsius;
